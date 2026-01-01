@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Love You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+}
+
+/* 🌈 Animated gradient background */
+body{
+  background: linear-gradient(120deg,#ff4ecd,#ff8ccf,#ff3d6e,#ffb6c1);
+  background-size: 600% 600%;
+  animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* 🌟 Glow overlay */
+.glow{
+  position:absolute;
+  inset:-20%;
+  background: radial-gradient(circle at center, rgba(255,255,255,.25), transparent 60%);
+  animation: pulse 3s infinite alternate;
+}
+@keyframes pulse{
+  from{transform:scale(1)}
+  to{transform:scale(1.1)}
+}
+
+/* 🎬 Center content */
+.center{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:1200px;
+}
+
+.card{
+  text-align:center;
+  transform-style:preserve-3d;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) rotateX(0deg)}
+  50%{transform:translateY(-20px) rotateX(8deg)}
+  100%{transform:translateY(0) rotateX(0deg)}
+}
+
+/* 💖 Main text */
+h1{
+  font-size:clamp(40px,10vw,90px);
+  color:white;
+  text-shadow:
+    0 0 10px rgba(255,255,255,.6),
+    0 0 30px rgba(255,0,120,.8),
+    0 0 60px rgba(255,0,120,.9);
+  animation: pop 2s ease-out forwards;
+}
+
+@keyframes pop{
+  from{transform:scale(.2) rotateX(-90deg); opacity:0}
+  to{transform:scale(1) rotateX(0); opacity:1}
+}
+
+.sub{
+  color:#fff;
+  opacity:.9;
+  margin-top:10px;
+  animation: fadeIn 3s forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* ❤️ Floating hearts */
+.heart{
+  position:absolute;
+  bottom:-10vh;
+  font-size:20px;
+  animation: rise linear forwards;
+}
+@keyframes rise{
+  to{
+    transform:translateY(-120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* ✨ Sparkles */
+.sparkle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 10px white;
+  animation: sparkle 2s infinite ease-in-out;
+}
+@keyframes sparkle{
+  0%,100%{opacity:0}
+  50%{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="center">
+  <div class="card">
+    <h1>❤️ I LOVE YOU ❤️</h1>
+    <div class="sub">Forever & Always ✨</div>
+  </div>
+</div>
+
+<script>
+/* ❤️ Hearts generator */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(20+Math.random()*40)+"px";
+  h.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},200);
+
+/* ✨ Sparkles */
+for(let i=0;i<40;i++){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(s);
+}
+
+/* 🎧 Small vibration (mobile feel – 4D illusion 😄) */
+if(navigator.vibrate){
+  navigator.vibrate([200,100,200]);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Instagram</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="container">
+  <div class="login-box">
+
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+      class="insta-logo"
+      alt="Instagram Logo"
+    />
+
+    <h1 class="logo">Instagram</h1>
+
+    <input id="username" type="text" placeholder="Phone number, username, or email" />
+    <input id="password" type="password" placeholder="Password" />
+
+    <button id="loginBtn" class="login-btn">Log In</button>
+
+    <div class="divider">
+      <span></span><p>OR</p><span></span>
+    </div>
+
+    <a class="fb-login" href="#">Log in with Facebook</a>
+    <a class="forgot" href="#">Forgot password?</a>
+  </div>
+
+  <div class="signup-box">
+    <p>Don't have an account? <a href="#">Sign up</a></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
